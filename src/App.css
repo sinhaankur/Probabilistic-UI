@@ -1,0 +1,293 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   App-level layout for the Probabilistic UI showcase
+───────────────────────────────────────────────────────────────────────────── */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--color-bg, #0d0d14);
+  color: var(--color-text-primary, #f9fafb);
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Header ─────────────────────────────────────────────────────────────── */
+.app-header {
+  background: linear-gradient(135deg, #0d0d14 0%, #12101f 100%);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  padding: 64px 24px 56px;
+  text-align: center;
+}
+
+.app-header__inner {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.app-header__eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #6366f1;
+  margin-bottom: 12px;
+}
+
+.app-header__title {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  background: linear-gradient(135deg, #f9fafb 0%, #9ca3af 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin: 0 0 16px;
+}
+
+.app-header__subtitle {
+  font-size: 1rem;
+  color: #9ca3af;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ── Main ───────────────────────────────────────────────────────────────── */
+.app-main {
+  flex: 1;
+  max-width: 880px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 48px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 64px;
+}
+
+/* ── Sections ───────────────────────────────────────────────────────────── */
+.app-section__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #f9fafb;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.app-section__desc {
+  font-size: 0.9rem;
+  color: #9ca3af;
+  line-height: 1.6;
+  margin: 0 0 24px;
+}
+
+/* ── Confidence control ─────────────────────────────────────────────────── */
+.confidence-control {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+}
+
+.confidence-control__slider-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.confidence-control__bound {
+  font-size: 0.78rem;
+  color: #6b7280;
+  font-weight: 600;
+  min-width: 30px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.confidence-control__slider {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  cursor: pointer;
+}
+
+.confidence-control__slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--thumb-color, #6366f1);
+  cursor: grab;
+  transition: background 0.3s ease, box-shadow 0.2s ease;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--thumb-color, #6366f1) 25%, transparent);
+}
+
+.confidence-control__slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--thumb-color, #6366f1);
+  cursor: grab;
+  border: none;
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--thumb-color, #6366f1) 25%, transparent);
+}
+
+.confidence-control__slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+}
+
+/* ── Demo grids ─────────────────────────────────────────────────────────── */
+.demo-grid--single {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.demo-grid--buttons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.demo-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.demo-cell__label {
+  font-size: 0.72rem;
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.demo-current {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 12px;
+}
+
+.demo-current__label {
+  font-size: 0.82rem;
+  color: #9ca3af;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+/* ── Architecture grid ──────────────────────────────────────────────────── */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.arch-card {
+  padding: 20px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.arch-card:hover {
+  background: rgba(255,255,255,0.05);
+  border-color: rgba(255,255,255,0.12);
+}
+
+.arch-card__icon {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.arch-card__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #f9fafb;
+  margin: 0 0 6px;
+}
+
+.arch-card__desc {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ── Logic table ────────────────────────────────────────────────────────── */
+.logic-table-wrapper {
+  overflow-x: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.07);
+}
+
+.logic-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.logic-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #6b7280;
+  font-weight: 700;
+  background: rgba(255,255,255,0.03);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  white-space: nowrap;
+}
+
+.logic-table td {
+  padding: 11px 16px;
+  color: #d1d5db;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  vertical-align: middle;
+}
+
+.logic-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.logic-table__row--active td {
+  background: rgba(255,255,255,0.04);
+}
+
+.logic-table__row--active td:first-child {
+  border-left: 2px solid var(--color-text-primary, #f9fafb);
+}
+
+.logic-table__band {
+  font-weight: 700;
+}
+
+.logic-table__mono {
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.8rem;
+}
+
+/* ── Footer ─────────────────────────────────────────────────────────────── */
+.app-footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  font-size: 0.78rem;
+  color: #4b5563;
+}
+
+.app-footer p { margin: 0; }

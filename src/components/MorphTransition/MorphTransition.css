@@ -1,0 +1,20 @@
+.morph-transition {
+  transition:
+    opacity var(--morph-duration, 300ms) var(--morph-easing, ease),
+    transform var(--morph-duration, 300ms) var(--morph-easing, ease),
+    filter var(--morph-duration, 300ms) ease;
+  will-change: opacity, transform, filter;
+}
+
+.morph-transition--visible {
+  opacity: var(--morph-opacity, 1);
+  transform: scale(1);
+  filter: blur(0px);
+}
+
+.morph-transition--hidden {
+  opacity: 0;
+  transform: scale(var(--morph-scale, 0.97));
+  filter: blur(var(--morph-blur, 0px));
+  pointer-events: none;
+}

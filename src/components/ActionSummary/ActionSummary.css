@@ -1,0 +1,125 @@
+.action-summary {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.action-summary__progress-track {
+  height: 2px;
+  background: rgba(255,255,255,0.07);
+  position: relative;
+  overflow: hidden;
+}
+
+.action-summary__progress-fill {
+  height: 100%;
+  background: #22c55e;
+  transition: width 0.1s linear;
+}
+
+.action-summary__body {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+}
+
+.action-summary__icon {
+  color: #22c55e;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.action-summary__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.action-summary__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.action-summary__action {
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--color-text-primary, #f9fafb);
+}
+
+.action-summary__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.action-summary__confidence {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  padding: 2px 6px;
+  border-radius: 99px;
+}
+
+.action-summary__time {
+  font-size: 0.72rem;
+  color: var(--color-text-muted, #6b7280);
+}
+
+.action-summary__details {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--color-text-secondary, #d1d5db);
+  line-height: 1.5;
+}
+
+.action-summary__controls {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.action-summary__undo {
+  padding: 5px 12px;
+  background: transparent;
+  color: #22c55e;
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  border-radius: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: background 0.15s ease;
+  white-space: nowrap;
+}
+
+.action-summary__undo:hover {
+  background: rgba(34, 197, 94, 0.1);
+}
+
+.action-summary__close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  color: var(--color-text-muted, #6b7280);
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.action-summary__close:hover {
+  color: var(--color-text-primary, #f9fafb);
+  background: rgba(255,255,255,0.08);
+}
