@@ -1,0 +1,111 @@
+.prob-button {
+  position: relative;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  padding: 10px 22px 0;
+  border: 1.5px solid var(--btn-color, #6366f1);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--btn-color, #6366f1);
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  min-width: 140px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.prob-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.prob-button--very-high,
+.prob-button--high {
+  background: color-mix(in srgb, var(--btn-color) 14%, transparent);
+}
+
+.prob-button--very-high:hover:not(:disabled),
+.prob-button--high:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--btn-color) 22%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--btn-color) 20%, transparent);
+}
+
+.prob-button--medium:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--btn-color) 10%, transparent);
+}
+
+/* Animated pulse ring for medium confidence */
+.prob-button__ring {
+  position: absolute;
+  inset: -2px;
+  border-radius: 12px;
+  border: 2px solid var(--btn-color, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.prob-button--medium .prob-button__ring {
+  animation: ring-pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  0%   { opacity: 0; transform: scale(1); }
+  50%  { opacity: 0.4; transform: scale(1.03); }
+  100% { opacity: 0; transform: scale(1); }
+}
+
+.prob-button__label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  z-index: 1;
+}
+
+/* Confidence micro-bar at bottom of button */
+.prob-button__confidence-indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: rgba(255,255,255,0.07);
+  border-radius: 0 0 8px 8px;
+  overflow: hidden;
+}
+
+.prob-button__confidence-fill {
+  display: block;
+  height: 100%;
+  background: var(--btn-color, #6366f1);
+  opacity: 0.6;
+  border-radius: 99px;
+  transition: width 0.4s ease;
+}
+
+/* Loading spinner */
+.prob-button__spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border: 2px solid currentColor;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}

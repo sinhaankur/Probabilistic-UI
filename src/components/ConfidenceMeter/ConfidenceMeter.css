@@ -1,0 +1,85 @@
+.confidence-meter {
+  width: 100%;
+  font-family: inherit;
+}
+
+.confidence-meter--sm { font-size: 0.78rem; }
+.confidence-meter--md { font-size: 0.875rem; }
+.confidence-meter--lg { font-size: 1rem; }
+
+.confidence-meter__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.confidence-meter__label {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.72em;
+  transition: color 0.4s ease;
+}
+
+.confidence-meter__score {
+  font-weight: 600;
+  color: var(--color-text-secondary, #9ca3af);
+  font-size: 0.85em;
+}
+
+.confidence-meter__track {
+  position: relative;
+  height: 6px;
+  background: var(--color-track, rgba(255,255,255,0.1));
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.confidence-meter--lg .confidence-meter__track { height: 8px; }
+.confidence-meter--sm .confidence-meter__track { height: 4px; }
+
+.confidence-meter__fill {
+  height: 100%;
+  border-radius: 99px;
+  min-width: 4px;
+}
+
+.confidence-meter__tick {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  border-right: 1px solid rgba(255,255,255,0.15);
+  pointer-events: none;
+}
+
+.confidence-meter__segments {
+  display: flex;
+  margin-top: 6px;
+  gap: 3px;
+}
+
+.confidence-meter__segment {
+  flex: 1;
+  text-align: center;
+  font-size: 0.65em;
+  color: var(--color-text-muted, #6b7280);
+  padding: 2px 0;
+  border-bottom: 2px solid transparent;
+  transition: color 0.3s ease, border-color 0.3s ease;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.confidence-meter__segment--active {
+  color: var(--color-text-primary, #f9fafb);
+  font-weight: 600;
+}
+
+.confidence-meter__description {
+  margin: 8px 0 0;
+  font-size: 0.8em;
+  color: var(--color-text-secondary, #9ca3af);
+  line-height: 1.4;
+}
